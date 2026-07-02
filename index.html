@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chibi Sticker Creator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero panel">
+      <div>
+        <p class="eyebrow">Discord Server Tool</p>
+        <h1>Chibi Sticker Creator</h1>
+        <p class="hero-copy">
+          Build a clean, approved prompt for magical chibi character stickers. Members can choose traits, upload an optional reference image, preview the prompt, approve it, and copy it for image generation.
+        </p>
+      </div>
+      <div class="hero-card" aria-label="Sticker preview placeholder">
+        <div class="chibi-face">
+          <span class="ear left"></span>
+          <span class="ear right"></span>
+          <span class="eye left"></span>
+          <span class="eye right"></span>
+          <span class="smile"></span>
+        </div>
+        <p>Prompt + reference MVP</p>
+      </div>
+    </section>
+
+    <section class="layout">
+      <form class="panel creator-card" id="characterForm">
+        <div class="section-heading">
+          <p class="eyebrow">Step 1</p>
+          <h2>Choose Character Details</h2>
+        </div>
+
+        <div class="grid two">
+          <label>
+            Character name
+            <input id="characterName" type="text" placeholder="Example: Luna" />
+          </label>
+
+          <label>
+            Style preset
+            <input id="stylePreset" list="stylePresets" placeholder="Magical sticker" />
+          </label>
+
+          <label>
+            Hair
+            <input id="hair" list="hairOptions" placeholder="Long wavy brown hair" />
+          </label>
+
+          <label>
+            Eyes
+            <input id="eyes" list="eyeOptions" placeholder="Purple expressive eyes" />
+          </label>
+
+          <label>
+            Outfit
+            <input id="outfit" list="outfitOptions" placeholder="Sparkly black magical dress" />
+          </label>
+
+          <label>
+            Accessory
+            <input id="accessory" list="accessoryOptions" placeholder="Cat-shaped fluffy black ears" />
+          </label>
+
+          <label>
+            Mood
+            <input id="mood" list="moodOptions" placeholder="Playful and excited" />
+          </label>
+
+          <label>
+            Pose
+            <input id="pose" list="poseOptions" placeholder="Ready to cast a spell" />
+          </label>
+
+          <label>
+            Background
+            <input id="background" list="backgroundOptions" placeholder="Transparent background" />
+          </label>
+
+          <label>
+            Seed preference, optional
+            <input id="seed" type="number" placeholder="Optional for seed-based tools" />
+          </label>
+        </div>
+
+        <div class="reference-upload">
+          <label>
+            Reference image, optional
+            <input id="referenceImage" type="file" accept="image/png,image/jpeg,image/webp" />
+          </label>
+          <div class="reference-preview" id="referencePreviewBox">
+            <img id="referencePreview" alt="Reference image preview" class="hidden" />
+            <div>
+              <p id="referenceImageStatus">No reference image selected.</p>
+              <small>Preview stays in this browser. When using an image generator, upload the same reference image with the copied prompt.</small>
+            </div>
+          </div>
+        </div>
+
+        <label>
+          Extra details
+          <textarea id="extraDetails" rows="4" placeholder="Example: red outline heart tattoo under right eye, opalescent shimmer on dress, clean sticker edges"></textarea>
+        </label>
+
+        <div class="button-row">
+          <button type="button" id="randomizeBtn">Randomize</button>
+          <button type="button" id="saveBtn">Save Profile</button>
+          <button type="button" id="loadBtn">Load Saved</button>
+          <button type="button" id="clearReferenceBtn" class="ghost-button" disabled>Clear Reference</button>
+          <button type="reset" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <section class="panel prompt-card">
+        <div class="section-heading">
+          <p class="eyebrow">Step 2</p>
+          <h2>Approve Prompt</h2>
+        </div>
+
+        <textarea id="promptOutput" rows="18" aria-label="Generated prompt preview"></textarea>
+
+        <div class="approval-box">
+          <label class="check-label">
+            <input type="checkbox" id="approvalCheck" />
+            I approve this prompt for generation.
+          </label>
+          <p id="approvalStatus">Prompt not approved yet.</p>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="copyBtn" disabled>Copy Approved Prompt</button>
+          <button type="button" id="downloadBtn">Download Prompt</button>
+        </div>
+
+        <div class="note">
+          <strong>Important:</strong> This GitHub Pages version creates the prompt and previews the reference image locally. Actual AI image generation needs a secure backend so your API key is not exposed in the browser.
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <datalist id="stylePresets">
+    <option value="Magical sticker"></option>
+    <option value="Fantasy game avatar"></option>
+    <option value="Cozy cottagecore chibi"></option>
+    <option value="Gothic cute chibi"></option>
+    <option value="Pastel kawaii sticker"></option>
+    <option value="Cyber magical chibi"></option>
+  </datalist>
+
+  <datalist id="hairOptions">
+    <option value="Long wavy brown hair"></option>
+    <option value="Short messy black hair"></option>
+    <option value="Curly silver hair"></option>
+    <option value="Twin buns with pastel streaks"></option>
+    <option value="Long burgundy hair fading to lilac"></option>
+    <option value="Braided blonde hair"></option>
+  </datalist>
+
+  <datalist id="eyeOptions">
+    <option value="Purple expressive eyes"></option>
+    <option value="Bright blue sparkling eyes"></option>
+    <option value="Emerald green eyes"></option>
+    <option value="Golden mischievous eyes"></option>
+    <option value="Soft brown eyes"></option>
+    <option value="One blue eye and one violet eye"></option>
+  </datalist>
+
+  <datalist id="outfitOptions">
+    <option value="Sparkly black magical dress"></option>
+    <option value="Oversized cozy hoodie and boots"></option>
+    <option value="Tiny wizard robe with star details"></option>
+    <option value="Gothic lace outfit with silver accents"></option>
+    <option value="Pirate-inspired fantasy outfit"></option>
+    <option value="Cyberpunk jacket with glowing trim"></option>
+  </datalist>
+
+  <datalist id="accessoryOptions">
+    <option value="Cat-shaped fluffy black ears"></option>
+    <option value="Tiny wand with sparkles"></option>
+    <option value="Round glasses"></option>
+    <option value="Small dragon companion"></option>
+    <option value="Moon hairclip"></option>
+    <option value="Mini potion bottle"></option>
+  </datalist>
+
+  <datalist id="moodOptions">
+    <option value="Playful and excited"></option>
+    <option value="Shy and sweet"></option>
+    <option value="Mischievous grin"></option>
+    <option value="Sleepy but cute"></option>
+    <option value="Confident and magical"></option>
+    <option value="Happy with pleading eyes"></option>
+  </datalist>
+
+  <datalist id="poseOptions">
+    <option value="Ready to cast a spell"></option>
+    <option value="Holding a bouquet"></option>
+    <option value="Holding a glowing lantern"></option>
+    <option value="Waving with one hand"></option>
+    <option value="Floating with magical sparkles"></option>
+    <option value="Hugging a plushie"></option>
+  </datalist>
+
+  <datalist id="backgroundOptions">
+    <option value="Transparent background"></option>
+    <option value="Soft magical sparkle background"></option>
+    <option value="Simple pastel circle behind character"></option>
+    <option value="Moonlit fantasy background"></option>
+    <option value="Clean white sticker background"></option>
+    <option value="Purple starry background"></option>
+  </datalist>
+
+  <script src="script.js"></script>
+</body>
+</html>
